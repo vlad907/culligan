@@ -9,6 +9,10 @@
 <meta name="description" content="Water softeners, reverse-osmosis drinking water & whole-home filtration in Chico, CA. Book a free in-home water test with your local Culligan team." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://culliganofchico.com/">
+<!-- Agentic browsing: discovery pointers for AI agents (llms.txt + ARD manifest) -->
+<link rel="describedby" type="text/markdown" href="https://culliganofchico.com/llms.txt">
+<link rel="ard" type="application/json" href="https://culliganofchico.com/.well-known/ard.json">
+<link rel="ai-catalog" type="application/json" href="https://culliganofchico.com/.well-known/ai-catalog.json">
 <!-- Open Graph (Facebook, LinkedIn, iMessage, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Culligan of Chico">
@@ -27,7 +31,12 @@
 <meta name="twitter:image" content="https://culliganofchico.com/img/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<!-- Fonts loaded non-render-blocking (preload as style, swap in on load); display=swap avoids FOIT -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap"></noscript>
+<!-- Preload the hero poster (LCP candidate), per viewport -->
+<link rel="preload" as="image" href="img/hero-poster.webp" media="(max-width:767px)">
+<link rel="preload" as="image" href="img/hero-poster-desktop.webp" media="(min-width:768px)">
 <style>
   /* Light theme — single palette, no dark mode */
   :root{
@@ -269,7 +278,7 @@
   .team{background:var(--bg);border-top:1px solid var(--line)}
   .team-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
   .team-photo{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
-  .team-photo img{width:100%}
+  .team-photo img{width:100%;height:auto;display:block}
   .team-copy p{color:var(--muted);margin-top:18px;font-size:17.5px}
   .team-names{margin-top:26px;display:flex;flex-direction:column;gap:0}
   .team-names .name{display:flex;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
@@ -304,10 +313,10 @@
   .foot .logo{height:34px;opacity:.95;margin-bottom:16px}
   .foot p{color:#93A3B8;font-size:14.5px;line-height:1.7}
   .foot .fphone{color:#fff;font-family:"Archivo";font-weight:900;font-size:20px;margin-top:14px}
-  .foot h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 15px;font-family:"Hanken Grotesk";font-weight:800}
+  .foot h3{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 15px;font-family:"Hanken Grotesk";font-weight:800}
   .foot a{display:block;color:#93A3B8;font-size:14.5px;padding:5px 0}
   .foot a:hover{color:#fff}
-  .foot-bottom{border-top:1px solid rgba(255,255,255,.09);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#5f7086}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.09);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#78889e}
   @media(max-width:820px){.foot{grid-template-columns:1fr 1fr}}
   @media(max-width:520px){.foot{grid-template-columns:1fr}}
 
@@ -399,7 +408,7 @@
   .ft-toast .x:hover{color:var(--ink);background:var(--surface-2)}
   .ft-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(42,123,255,.14);color:var(--blue-soft);margin-bottom:13px}
   .ft-ic svg{width:23px;height:23px}
-  .ft-toast h4{font-family:"Archivo","Hanken Grotesk",sans-serif;font-size:19px;color:var(--ink);font-weight:800;margin:0;letter-spacing:-.01em}
+  .ft-toast h3{font-family:"Archivo","Hanken Grotesk",sans-serif;font-size:19px;color:var(--ink);font-weight:800;margin:0;letter-spacing:-.01em}
   .ft-toast p{color:var(--muted);font-size:14px;margin:7px 0 15px;line-height:1.5}
   .ft-toast .btn{width:100%;justify-content:center;font-size:14.5px;padding:12px 18px}
   .ft-bubble{position:fixed;right:22px;bottom:22px;z-index:75;width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
@@ -425,23 +434,23 @@
     <div class="wrap subnav-in">
       <a class="sn-item" href="tel:5303435100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.5V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> 530-343-5100</a>
       <span class="sn-div"></span>
-      <a class="sn-item se-booking-show" href="#test" onclick="if(window._scheduler)return false">Order Salt</a>
+      <a class="sn-item se-booking-show" href="#test" onclick="openBooking('salt');return false">Order Salt</a>
       <span class="sn-div"></span>
       <a class="sn-item" href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Pay My Bill</a>
       <span class="sn-div"></span>
-      <a class="sn-item sn-book se-booking-show" href="#test" onclick="if(window._scheduler)return false">Book a Service ↗</a>
+      <a class="sn-item sn-book se-booking-show" href="#test" onclick="openBooking('service');return false">Book a Service ↗</a>
     </div>
   </div>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img class="logo" src="img/logo-ofchico-white.svg" alt="Culligan of Chico"></a>
+    <a class="brand" href="#top"><img class="logo" src="img/logo-ofchico-white.svg" width="450" height="116" alt="Culligan of Chico"></a>
     <nav class="navlinks">
       <a href="#top">Home</a>
       <a href="#products">What We Do</a>
-      <a href="#test" class="se-booking-show" onclick="if(window._scheduler)return false">Book</a>
+      <a href="#test" class="se-booking-show" onclick="openBooking('service');return false">Book</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-right">
-      <a class="btn btn-primary se-booking-show" href="#test" onclick="if(window._scheduler)return false">Book Service <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      <a class="btn btn-primary se-booking-show" href="#test" onclick="openBooking('service');return false">Book Service<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg class="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -454,29 +463,34 @@
   <nav>
     <a href="#top">Home</a>
     <a href="#products">What We Do</a>
-    <a href="#test" class="se-booking-show" onclick="if(window._scheduler)return false">Book</a>
+    <a href="#test" class="se-booking-show" onclick="openBooking('service');return false">Book</a>
     <a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Pay My Bill</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="mm-foot">
-    <a class="btn btn-primary se-booking-show" href="#test" onclick="if(window._scheduler)return false">Book Service <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+    <a class="btn btn-primary se-booking-show" href="#test" onclick="openBooking('service');return false">Book Service<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
     <a class="btn btn-glass" href="tel:5303435100">Call 530-343-5100</a>
   </div>
 </div>
 
 <section class="hero" id="top">
   <div class="hero-bg">
-    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.webp" aria-hidden="true"
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="none" poster="img/hero-poster.webp" aria-hidden="true"
       data-src-mobile="media/hero.mp4" data-poster-mobile="img/hero-poster.webp"
       data-src-desktop="media/hero-desktop.mp4" data-poster-desktop="img/hero-poster-desktop.webp"></video>
     <script>
-      /* pick the hero video by viewport: landscape on desktop, portrait on phone (loads only one) */
+      /* Pick the hero video by viewport (loads only one). The poster shows immediately;
+         the video itself is fetched on idle so it doesn't compete with the LCP paint. */
       (function(){var v=document.getElementById('heroVideo');if(!v)return;
         var d=window.matchMedia('(min-width:768px)').matches;
         if(d){v.setAttribute('poster',v.getAttribute('data-poster-desktop'));}
-        var s=document.createElement('source');
-        s.src=d?v.getAttribute('data-src-desktop'):v.getAttribute('data-src-mobile');
-        s.type='video/mp4';v.appendChild(s);v.load();})();
+        function load(){if(v.querySelector('source'))return;
+          var s=document.createElement('source');
+          s.src=d?v.getAttribute('data-src-desktop'):v.getAttribute('data-src-mobile');
+          s.type='video/mp4';v.appendChild(s);v.load();}
+        if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:2500});}
+        else{window.addEventListener('load',function(){setTimeout(load,200);});}
+      })();
     </script>
   </div>
   <div class="hero-scrim"></div>
@@ -486,7 +500,7 @@
       <h1>Water you <span class="hl">love.</span></h1>
       <p class="sub">Softer showers, spot-free dishes, and drinking water you'll actually crave — from the local Culligan team that's cared for Northern California's water for decades. Every Family, Every Day.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#test" onclick="if(window._scheduler){window._scheduler.show({schedulerId:'sched_agibji7nbgsvecb4uvp6bcbu'});return false;}">Book a Free Water Test<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        <a class="btn btn-primary" href="#test" onclick="openBooking('water-test');return false">Book a Free Water Test<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
         <a class="btn btn-glass" href="#products">Explore Solutions <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
       </div>
       <div class="rating"><span class="stars">★★★★★</span> <b>4.6</b> · 154 Google reviews from your neighbors</div>
@@ -508,7 +522,7 @@
       </div>
     </div>
     <div class="intro-media">
-      <img src="img/chase.webp" alt="Chase from Culligan of Chico by the company vehicle">
+      <img src="img/chase.webp" width="1000" height="1334" alt="Chase from Culligan of Chico by the company vehicle">
       <div class="badge"><b>40+ yrs</b><small>Serving Northern California</small></div>
     </div>
   </div>
@@ -531,16 +545,16 @@
       <p>Three ways we keep your water clean — for your home, your office, and your business. Every recommendation starts with our free water test.</p>
     </div>
     <div class="prod-grid three">
-      <a class="card" href="#contact" onclick="if(window._scheduler){window._scheduler.show({schedulerId:'sched_agibji7nbgsvecb4uvp6bcbu'});return false;}">
-        <div class="pmedia"><img src="img/residential-card.webp" alt="Filling a glass from a Culligan drinking-water faucet at home" style="object-position:center 60%"></div>
+      <a class="card" href="#contact" onclick="openBooking('water-test');return false">
+        <div class="pmedia"><img src="img/residential-card.webp" width="820" height="585" alt="Filling a glass from a Culligan drinking-water faucet at home" style="object-position:center 60%"></div>
         <div class="card-body"><span class="tag">Your home</span><h3>Residential</h3><p>Softening, drinking water, and whole-home filtration — cleaner, softer, better-tasting water at every tap in your home.</p><span class="go">Learn more <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
       </a>
-      <a class="card" href="#contact" onclick="if(window._scheduler){window._scheduler.show({schedulerId:'sched_c7ywa99yrt67pi3znymxf1uc'});return false;}">
-        <div class="pmedia pcooler"><img src="img/p-cooler.webp" alt="Bottle-free water cooler"></div>
+      <a class="card" href="#contact" onclick="openBooking('commercial');return false">
+        <div class="pmedia pcooler"><img src="img/p-cooler.webp" width="228" height="520" alt="Bottle-free water cooler"></div>
         <div class="card-body"><span class="tag">Your office</span><h3>Bottleless Water Cooler</h3><p>Endless hot &amp; cold purified water — plus ice — on demand. No bottles to store, lift, or run out of. Perfect for breakrooms, offices, and warehouses.</p><span class="go">Learn more <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
       </a>
-      <a class="card" href="#contact" onclick="if(window._scheduler){window._scheduler.show({schedulerId:'sched_c7ywa99yrt67pi3znymxf1uc'});return false;}">
-        <div class="pmedia"><img src="img/p-commercial.webp" alt="Commercial water treatment"></div>
+      <a class="card" href="#contact" onclick="openBooking('commercial');return false">
+        <div class="pmedia"><img src="img/p-commercial.webp" width="700" height="466" alt="Commercial water treatment"></div>
         <div class="card-body"><span class="tag">Your business</span><h3>Commercial &amp; Industrial</h3><p>Specialized water treatment for restaurants, agriculture, and manufacturing — filtration, deionization, and testing, installed and serviced by your local team.</p><span class="go">Learn more <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
       </a>
     </div>
@@ -582,7 +596,7 @@
           <span class="eyebrow">Free · No obligation</span>
           <h2 style="margin-top:14px">Find out exactly what's in your water.</h2>
           <div class="cta">
-            <a class="btn btn-primary" href="#test" onclick="if(window._scheduler){window._scheduler.show({schedulerId:'sched_agibji7nbgsvecb4uvp6bcbu'});return false;}">Book my free test<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+            <a class="btn btn-primary" href="#test" onclick="openBooking('water-test');return false">Book my free test<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
             <a class="btn btn-light" href="tel:5303435100">Call 530-343-5100</a>
           </div>
         </div>
@@ -621,7 +635,7 @@
 
 <section class="team" id="team">
   <div class="wrap team-grid">
-    <div class="team-photo"><img src="img/team.webp" alt="Clay Farrell and William Bocast of Culligan of Chico in front of the company truck"></div>
+    <div class="team-photo"><img src="img/team.webp" width="1200" height="675" alt="Clay Farrell and William Bocast of Culligan of Chico in front of the company truck"></div>
     <div class="team-copy">
       <span class="eyebrow">More than water</span>
       <h2 style="font-family:Archivo;font-size:clamp(28px,4vw,46px);color:var(--ink);font-weight:800;margin-top:16px;letter-spacing:-.02em">Locally owned and operated.</h2>
@@ -667,7 +681,7 @@
       <div class="contact-info">
         <div class="contact-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>Visit us</b><span>2377 Ivy St, Chico, CA 95928</span></div></div>
         <div class="contact-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c0 8 7 15 15 15v-4l-4-2-2 2a12 12 0 0 1-5-5l2-2-2-4H4Z"/></svg></span><div><b>Call us</b><a href="tel:5303435100">530-343-5100</a></div></div>
-        <div class="contact-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><div><b>Book or ask</b><a href="#test" onclick="if(window._scheduler){window._scheduler.show({schedulerId:'sched_agibji7nbgsvecb4uvp6bcbu'});return false;}">Book a free water test →</a></div></div>
+        <div class="contact-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><div><b>Book or ask</b><a href="#test" onclick="openBooking('water-test');return false">Book a free water test →</a></div></div>
       </div>
       </div>
       <div class="heatmap" id="heatmap">
@@ -693,7 +707,7 @@
       <details class="faq-item"><summary>Do you service commercial and industrial accounts?</summary><div class="a">We do — including deionization, water testing, and treatment for restaurants, agriculture, and manufacturing across Northern California.</div></details>
       <details class="faq-item"><summary>Can I pay my bill or manage my account online?</summary><div class="a">Yes. Use the <a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Pay My Bill portal</a> to view and pay invoices and manage your account anytime.</div></details>
       <details class="faq-item"><summary>Do you deliver salt?</summary><div class="a">We do — scheduled salt delivery plus service and maintenance, so your system keeps running perfectly between visits.</div></details>
-      <details class="faq-item"><summary>Can I purchase salt?</summary><div class="a">Absolutely. You can <a href="#test" class="se-booking-show" onclick="if(window._scheduler)return false">order salt here</a> and we'll bring it right to your door, or pick some up at our Chico location.</div></details>
+      <details class="faq-item"><summary>Can I purchase salt?</summary><div class="a">Absolutely. You can <a href="#test" class="se-booking-show" onclick="openBooking('salt');return false">order salt here</a> and we'll bring it right to your door, or pick some up at our Chico location.</div></details>
     </div>
   </div>
 </section>
@@ -719,7 +733,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <img class="logo" src="img/logo-ofchico-white.svg" alt="Culligan of Chico">
+        <img class="logo" src="img/logo-ofchico-white.svg" width="450" height="116" alt="Culligan of Chico">
         <p>Cleaner, safer, better-tasting water for homes and businesses across Northern California. Local service, backed by 90+ years of Culligan science.</p>
         <div class="fphone">530-343-5100</div>
         <div class="socials">
@@ -730,9 +744,9 @@
           <a href="https://www.youtube.com/@culliganofchico/featured" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3-.4-4.3a2.6 2.6 0 0 0-1.8-1.8C18.5 5.5 12 5.5 12 5.5s-6.5 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 9 2 12 2 12s0 3 .4 4.3a2.6 2.6 0 0 0 1.8 1.8c1.3.4 7.8.4 7.8.4s6.5 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15 22 12 22 12Zm-12 3V9l5 3-5 3Z"/></svg></a>
         </div>
       </div>
-      <div><h4>Solutions</h4><a href="#products">Water Softeners</a><a href="#products">Drinking Water</a><a href="#products">Whole-Home Systems</a><a href="#products">Bottleless Coolers</a><a href="#products">Commercial &amp; Industrial</a></div>
-      <div><h4>Services</h4><a href="#test" class="se-booking-show" onclick="if(window._scheduler)return false">Order Salt</a><a href="#test" onclick="if(window._scheduler){window._scheduler.show({schedulerId:'sched_agibji7nbgsvecb4uvp6bcbu'});return false;}">Free Water Test</a><a href="#quiz">Water Quiz</a><a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Pay My Bill</a><a href="#faq">FAQ</a></div>
-      <div><h4>Company</h4><a href="#products">What We Do</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Pay My Bill</a><a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Member Login</a></div>
+      <div><h3>Solutions</h3><a href="#products">Water Softeners</a><a href="#products">Drinking Water</a><a href="#products">Whole-Home Systems</a><a href="#products">Bottleless Coolers</a><a href="#products">Commercial &amp; Industrial</a></div>
+      <div><h3>Services</h3><a href="#test" class="se-booking-show" onclick="openBooking('salt');return false">Order Salt</a><a href="#test" onclick="openBooking('water-test');return false">Free Water Test</a><a href="#quiz">Water Quiz</a><a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Pay My Bill</a><a href="#faq">FAQ</a></div>
+      <div><h3>Company</h3><a href="#products">What We Do</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Pay My Bill</a><a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Member Login</a></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Culligan of Chico. Independently owned &amp; operated.</span>
@@ -744,12 +758,12 @@
 <div class="ft-toast" id="ftToast" role="dialog" aria-label="Free water test offer">
   <button class="x" id="ftClose" type="button" aria-label="Close">&times;</button>
   <div class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg></div>
-  <h4>Free Water Test</h4>
+  <h3>Free Water Test</h3>
   <p>Find out exactly what's in your water — on us. No cost, no pressure.</p>
-  <a class="btn btn-primary" href="#test" onclick="if(window._scheduler){window._scheduler.show({schedulerId:'sched_agibji7nbgsvecb4uvp6bcbu'});return false;}">Book my free test<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+  <a class="btn btn-primary" href="#test" onclick="openBooking('water-test');return false">Book my free test<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
 </div>
 <button class="ft-bubble" id="ftBubble" type="button" aria-label="Book a free water test">
-  <img class="ft-cmark" src="img/favicon-drop.png" alt="">
+  <img class="ft-cmark" src="img/favicon-drop.png" width="250" height="250" alt="">
 </button>
 
 <script>
@@ -923,7 +937,7 @@
       // result
       var recs=computeRecs();
       var items=recs.map(function(r){return '<div class="r"><span style="color:var(--aqua);font-size:18px;line-height:1.2">●</span><div><b>'+r[0]+'</b><div class="d">'+r[1]+'</div></div></div>';}).join('');
-      body.innerHTML='<div class="quiz-result"><div class="ic">'+CMARK+'</div><h3>Here\'s what we\'d look at first</h3><p>Based on your answers, these are the most likely fixes. The only way to know for sure is a free in-home water test — no cost, no pressure.</p><div class="quiz-rec">'+items+'</div><div class="cta"><a class="btn btn-primary" href="#test" onclick="if(window._scheduler){window._scheduler.show({schedulerId:\'sched_agibji7nbgsvecb4uvp6bcbu\'});return false;}">Book my free water test '+ARROW+'</a></div><div class="quiz-nav"><button class="quiz-back" id="qBack2">← Back</button><button class="quiz-back" id="qAgain">Start over</button></div></div>';
+      body.innerHTML='<div class="quiz-result"><div class="ic">'+CMARK+'</div><h3>Here\'s what we\'d look at first</h3><p>Based on your answers, these are the most likely fixes. The only way to know for sure is a free in-home water test — no cost, no pressure.</p><div class="quiz-rec">'+items+'</div><div class="cta"><a class="btn btn-primary" href="#test" onclick="openBooking(\'water-test\');return false">Book my free water test '+ARROW+'</a></div><div class="quiz-nav"><button class="quiz-back" id="qBack2">← Back</button><button class="quiz-back" id="qAgain">Start over</button></div></div>';
       var bk2=body.querySelector('#qBack2'); if(bk2) bk2.onclick=function(){ i--; render(); };
       var ag=body.querySelector('#qAgain'); if(ag) ag.onclick=function(){ A={concerns:[],place:null,source:null,drinking:null,people:null,own:null,tested:null,email:'',news:false}; i=0; render(); };
     }
@@ -1023,7 +1037,7 @@
     function card(p){
       var url=BASE+p.c+'/';
       var badge=p.r?'<span class="ig-play" aria-hidden="true">'+PLAY+'</span>':'';
-      return '<article class="ig-card"><div class="top"><img src="img/culligan-c.png" alt=""><div><b>culliganofchico</b><small>Culligan of Chico</small></div>'
+      return '<article class="ig-card"><div class="top"><img src="img/culligan-c.png" width="400" height="400" alt=""><div><b>culliganofchico</b><small>Culligan of Chico</small></div>'
         +'<a class="vp" href="'+BASE+'" target="_blank" rel="noopener">View profile</a></div>'
         +'<a class="ig-ph" href="'+url+'" target="_blank" rel="noopener"><img class="photo" src="'+p.i+'" alt="Culligan of Chico Instagram post" loading="lazy">'+badge+'</a>'
         +'<div class="meta"><div class="acts">'+HEART+CHAT+SHARE+'</div><div class="cap"><b>culliganofchico</b> '+esc(p.cap)+'</div>'
@@ -1059,14 +1073,27 @@
   })();
 </script>
 
-<!-- ServiceTitan Scheduling Pro embed -->
-<script
-  data-api-key="o4envaryt34mnduwqb8dcz7a"
-  data-schedulerid="sched_ognsnzww0ar4ja1azb6ex3n4"
-  defer
-  id="se-widget-embed"
-  src="https://embed.scheduler.servicetitan.com/scheduler-v1.js"
-></script>
+<!-- On-page booking modal: pops the correct per-service scheduler in an overlay (no navigation).
+     Each scheduler loads in its own transparent /sched.html frame — the only reliable way to
+     target a specific ServiceTitan scheduler (its widget is one-per-page). -->
+<style>
+  .book-modal{position:fixed;inset:0;z-index:1000;background:rgba(6,9,14,.82)}
+  .book-modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+</style>
+<div class="book-modal" id="bookModal" hidden>
+  <iframe id="bookFrame" title="Book with Culligan of Chico" allow="geolocation"></iframe>
+</div>
+<script>
+  (function(){
+    var m=document.getElementById("bookModal"), f=document.getElementById("bookFrame");
+    window.openBooking=function(s){ f.src="/sched.html?s="+encodeURIComponent(s||"general"); m.hidden=false; document.documentElement.style.overflow="hidden"; };
+    function closeBooking(){ m.hidden=true; f.src="about:blank"; document.documentElement.style.overflow=""; }
+    // The scheduler has its own × — our frame posts "sched-close" when it's dismissed, so we
+    // hide the overlay too. Esc also closes, as a keyboard fallback. No second close button.
+    window.addEventListener("message", function(e){ if(e && e.data==="sched-close") closeBooking(); });
+    window.addEventListener("keydown", function(e){ if(e.key==="Escape" && !m.hidden) closeBooking(); });
+  })();
+</script>
 
 </body>
 

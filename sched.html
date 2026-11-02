@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Schedule</title>
+<style>
+  html,body{margin:0;height:100%;background:transparent;font-family:system-ui,sans-serif}
+  /* On phones the scheduler goes full-screen with a transparent content area, so give it a
+     solid backdrop. On desktop the body stays transparent so the page dims behind the card. */
+  @media (max-width:767px){ html,body{background:#ffffff} }
+</style>
+</head>
+<body>
+<script>
+  // Minimal transparent frame: loads ONE ServiceTitan scheduler (chosen by ?s=) and opens it.
+  // Embedded by the homepage booking modal so the scheduler pops over the page without navigation.
+  var SCHED = {
+    "water-test":"sched_agibji7nbgsvecb4uvp6bcbu","residential":"sched_agibji7nbgsvecb4uvp6bcbu",
+    "commercial":"sched_c7ywa99yrt67pi3znymxf1uc","blc":"sched_c7ywa99yrt67pi3znymxf1uc",
+    "salt":"sched_ognsnzww0ar4ja1azb6ex3n4","service":"sched_ognsnzww0ar4ja1azb6ex3n4",
+    "general":"sched_ognsnzww0ar4ja1azb6ex3n4"
+  };
+  var key = (new URLSearchParams(location.search).get("s") || "general").toLowerCase();
+  if(!SCHED[key]) key = "general";
+  var s = document.createElement("script");
+  s.id = "se-widget-embed"; s.defer = true;
+  s.src = "https://embed.scheduler.servicetitan.com/scheduler-v1.js";
+  s.setAttribute("data-api-key", "o4envaryt34mnduwqb8dcz7a");
+  s.setAttribute("data-schedulerid", SCHED[key]);
+  document.body.appendChild(s);
+
+  // ServiceTitan's show() rejects internally with "Could not find iframe" on the early calls
+  // that are needed to reveal the scheduler. It's benign — suppress just that rejection.
+  window.addEventListener("unhandledrejection", function(e){
+    var msg = e && e.reason && (e.reason.message || e.reason);
+    if(typeof msg === "string" && msg.indexOf("Could not find iframe") !== -1){ e.preventDefault(); }
+  });
+
+  function schedIframe(){ return document.querySelector('iframe[src*="scheduler.servicetitan"]'); }
+  function isVisible(f){ return f && getComputedStyle(f).visibility !== "hidden" && f.getBoundingClientRect().width > 0; }
+
+  // ServiceTitan often leaves the scheduler hidden on the first show() — retry until it's visible.
+  var tries = 0, kicked = false;
+  var openIv = setInterval(function(){
+    var sc = window._scheduler;
+    if(!(sc && sc.show)){ if(++tries > 60) clearInterval(openIv); return; }
+    var f = schedIframe();
+    if(f && isVisible(f)){ clearInterval(openIv); startCloseWatch(); return; }
+    // Call show() only when it can make progress: once to create the iframe (this first call
+    // logs a benign ST rejection), then again once it exists to reveal it. Avoids spamming it.
+    if(!kicked || f){
+      kicked = true;
+      try{ var p = sc.show(); if(p && p.catch){ p.catch(function(){}); } }catch(e){}
+    }
+    if(++tries > 60) clearInterval(openIv);
+  }, 400);
+
+  // Once it's been shown, tell the parent to close the overlay when the user dismisses it.
+  function startCloseWatch(){
+    var watch = setInterval(function(){
+      if(!isVisible(schedIframe())){ clearInterval(watch); try{ parent.postMessage("sched-close","*"); }catch(e){} }
+    }, 500);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "@context": "https://agenticresourcediscovery.org/context/v1",
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:culliganofchico.com:docs:llms-txt",
+      "displayName": "Culligan of Chico — AI documentation index (llms.txt)",
+      "description": "Markdown index of Culligan of Chico's services, products, and booking tools, written for AI agents.",
+      "type": "text/markdown",
+      "url": "https://culliganofchico.com/llms.txt",
+      "tags": ["water-treatment", "water-softener", "chico", "california"],
+      "representativeQueries": [
+        "What water treatment services does Culligan of Chico offer?",
+        "How do I book a free water test in Chico?",
+        "Does Culligan of Chico install reverse osmosis drinking water systems?"
+      ]
+    },
+    {
+      "identifier": "urn:air:culliganofchico.com:site:home",
+      "displayName": "Culligan of Chico — website",
+      "description": "Browsable single-page website for Culligan of Chico water treatment, including a free-water-test booking flow and a water quality quiz.",
+      "type": "text/html",
+      "url": "https://culliganofchico.com/",
+      "capabilities": ["book-free-water-test", "water-quality-quiz"],
+      "tags": ["water-treatment", "chico", "california", "local-business"],
+      "representativeQueries": [
+        "Where can I get a water softener in Chico, CA?",
+        "I have hard water in Chico, what are my options?",
+        "Find a local Culligan dealer near Chico"
+      ]
+    }
+  ]
+}

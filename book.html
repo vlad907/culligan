@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/favicon-drop.png">
+<title>Book with Culligan of Chico</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Hanken Grotesk",system-ui,sans-serif;
+    background:radial-gradient(120% 120% at 20% 0%, #10203d 0%, #080b11 60%);color:#eaf1ff;
+    display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;
+    padding:18px max(16px,env(safe-area-inset-left)) 18px max(16px,env(safe-area-inset-right));
+    border-bottom:1px solid rgba(255,255,255,.08)}
+  header img{height:30px}
+  .back{color:#9fb3cc;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+  .back:hover{color:#fff}
+  main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:14vh 20px 40px;text-align:center}
+  .card{max-width:440px}
+  .drop{width:54px;height:54px;margin:0 auto 20px;display:block}
+  h1{font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,5vw,32px);
+    letter-spacing:-.02em;margin:0 0 10px;color:#fff;text-wrap:balance}
+  p{color:#9fb3cc;font-size:16px;line-height:1.6;margin:0 0 26px}
+  .spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.18);border-top-color:#2f6bff;
+    border-radius:50%;animation:s 1s linear infinite;margin:0 auto 22px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:#2f6bff;color:#fff;border:none;
+    border-radius:999px;padding:14px 26px;font-size:16px;font-weight:700;cursor:pointer;
+    font-family:inherit;text-decoration:none}
+  .btn:hover{background:#2158e0}
+  .phone{margin-top:22px;font-size:14.5px;color:#9fb3cc}
+  .phone a{color:#eaf1ff;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo-ofchico-white.svg" width="450" height="116" alt="Culligan of Chico" style="width:auto">
+  <a class="back" href="/">← Back to site</a>
+</header>
+<main>
+  <div class="card">
+    <svg class="drop" viewBox="0 0 24 24" fill="#2f6bff" aria-hidden="true"><path d="M12 2s7 7.6 7 12.6A7 7 0 0 1 5 14.6C5 9.6 12 2 12 2Z"/></svg>
+    <div class="spin" id="spin"></div>
+    <h1 id="title">Opening your scheduler…</h1>
+    <p id="sub">This takes just a moment. If it doesn't open automatically, tap the button below.</p>
+    <button class="btn" id="openBtn" type="button" hidden>Open scheduler</button>
+    <div class="phone">Prefer to talk? Call <a href="tel:+15303435100">530-343-5100</a></div>
+  </div>
+</main>
+
+<script>
+  // Map a friendly ?s= key to the ServiceTitan scheduler. Each page load embeds exactly ONE
+  // scheduler (the only reliable way to target a specific one — the widget is one-per-page).
+  var SCHED = {
+    "water-test":  "sched_agibji7nbgsvecb4uvp6bcbu",
+    "residential": "sched_agibji7nbgsvecb4uvp6bcbu",
+    "commercial":  "sched_c7ywa99yrt67pi3znymxf1uc",
+    "blc":         "sched_c7ywa99yrt67pi3znymxf1uc",
+    "salt":        "sched_ognsnzww0ar4ja1azb6ex3n4",
+    "service":     "sched_ognsnzww0ar4ja1azb6ex3n4",
+    "general":     "sched_ognsnzww0ar4ja1azb6ex3n4"
+  };
+  var LABEL = {
+    "water-test":"free water test","residential":"home water test","commercial":"commercial consultation",
+    "blc":"bottle-free cooler","salt":"salt delivery","service":"service appointment","general":"appointment"
+  };
+  var key = (new URLSearchParams(location.search).get("s") || "general").toLowerCase();
+  if(!SCHED[key]) key = "general";
+  var schedId = SCHED[key];
+  document.getElementById("title").textContent = "Booking your " + (LABEL[key] || "appointment");
+
+  function embed(){
+    var s = document.createElement("script");
+    s.id = "se-widget-embed"; s.defer = true;
+    s.src = "https://embed.scheduler.servicetitan.com/scheduler-v1.js";
+    s.setAttribute("data-api-key", "o4envaryt34mnduwqb8dcz7a");
+    s.setAttribute("data-schedulerid", schedId);
+    document.body.appendChild(s);
+  }
+  function openScheduler(){ if(window._scheduler && window._scheduler.show){ window._scheduler.show(); return true; } return false; }
+  function showManualButton(msg){
+    var sp = document.getElementById("spin"); if(sp) sp.hidden = true;
+    var b = document.getElementById("openBtn"); if(b){ b.hidden = false; b.onclick = openScheduler; }
+    document.getElementById("sub").textContent = msg;
+  }
+
+  embed();
+  // Poll for the widget and open it as soon as it's ready (more reliable than data-auto-open).
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    if(openScheduler()){
+      clearInterval(iv);
+      showManualButton("Your scheduler is open. Don't see it? Tap below.");
+    } else if(tries > 48){ // ~12s
+      clearInterval(iv);
+      showManualButton("Tap the button below to open your scheduler.");
+    }
+  }, 250);
+</script>
+</body>
+</html>

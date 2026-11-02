@@ -1,0 +1,22 @@
+# Agentic browsing: correct content-types + CORS so AI agents can read these files.
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/.well-known/ard.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/.well-known/ai-catalog.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+# Longer cache for static media — improves repeat-visit load and the Lighthouse
+# "efficient cache lifetimes" audit. 30 days keeps in-place image swaps fresh enough.
+/img/*
+  Cache-Control: public, max-age=2592000
+/media/*
+  Cache-Control: public, max-age=2592000

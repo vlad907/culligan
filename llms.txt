@@ -1,0 +1,30 @@
+# Culligan of Chico
+
+> Locally owned and operated water-treatment dealer serving Chico, California. We install and service water softeners, reverse-osmosis drinking water systems, whole-home filtration, bottle-free coolers, and commercial water treatment — and we offer a free in-home water test.
+
+Culligan of Chico helps homes and businesses in Chico and the surrounding North Valley solve hard water, chlorine taste, and contamination problems. The website is a single page; the links below point to its main sections and tools so an agent can answer questions and help a visitor book a free water test.
+
+## Start here
+
+- [Culligan of Chico home](https://culliganofchico.com/): Overview of services, products, and the local team.
+- [Book a free in-home water test](https://culliganofchico.com/#test): Schedule a no-cost water test with a local technician via our ServiceTitan scheduler.
+- [Water quality quiz](https://culliganofchico.com/#quiz): A short quiz that recommends the right water treatment based on the visitor's answers.
+
+## Products & services
+
+- [Products & services overview](https://culliganofchico.com/#products): Water softeners, drinking water, filtration, coolers, salt delivery, and commercial systems.
+- [Water softeners](https://culliganofchico.com/#products): High-efficiency softeners that remove hardness minerals.
+- [Reverse-osmosis drinking water](https://culliganofchico.com/#products): Filtered drinking water at the tap.
+- [Whole-home filtration](https://culliganofchico.com/#products): Reduces chlorine taste and odor throughout the house.
+- [Bottle-free water coolers](https://culliganofchico.com/#products): Hot and cold filtered water for homes and offices.
+- [Commercial & industrial water treatment](https://culliganofchico.com/#products): Solutions scaled for businesses.
+
+## Support & contact
+
+- [Frequently asked questions](https://culliganofchico.com/#faq): Common questions about water treatment, service, and financing.
+- [Contact Culligan of Chico](https://culliganofchico.com/#contact): Reach the local team and request service.
+
+## Resources
+
+- [Sitemap](https://culliganofchico.com/sitemap.xml): XML sitemap for the site.
+- [AI agent catalog](https://culliganofchico.com/.well-known/ard.json): Agentic Resource Discovery manifest describing resources for AI agents.
