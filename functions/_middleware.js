@@ -8,6 +8,8 @@ export async function onRequest(context) {
 
   const response = await next();
   if (!htmlLikely) return response;
+  // Only the real page gets the homepage's SEO; a 404 (or redirect) must pass through untouched.
+  if (response.status !== 200) return response;
   const ct = response.headers.get("content-type") || "";
   if (!ct.includes("text/html")) return response;
 

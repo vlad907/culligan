@@ -22,9 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # --- Static site today: no build step, deploy the repo root ("."). ---
-      # When this moves to Astro, uncomment the build below and change the
-      # deploy directory from "." to "dist" in the Deploy step.
+      # --- Static site today: no compile step; build.sh assembles ./dist. ---
+      # When this moves to Astro, uncomment the build below and drop the
+      # "Build dist" step (Astro writes dist itself).
       #
       # - uses: actions/setup-node@v4
       #   with:
@@ -33,13 +33,18 @@ jobs:
       # - run: npm ci
       # - run: npm run build
 
+      # Copy only the public files into ./dist (keeps wrangler.jsonc, README,
+      # .github/ and other project files off the live site).
+      - name: Build dist
+        run: ./build.sh
+
       - name: Deploy to Cloudflare Pages (production)
         if: ${{ env.CF_TOKEN != '' }}
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=culligan-of-chico --branch=main
+          command: pages deploy dist --project-name=culligan-of-chico --branch=main
 
       - name: Setup needed
         if: ${{ env.CF_TOKEN == '' }}

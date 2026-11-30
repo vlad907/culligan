@@ -1,5 +1,8 @@
 ig_src/
 
+# built by ./build.sh — the only folder that gets published
+dist/
+
 # wrangler files
 .wrangler
 .dev.vars*
