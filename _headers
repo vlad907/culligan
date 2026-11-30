@@ -20,3 +20,7 @@
   Cache-Control: public, max-age=2592000
 /media/*
   Cache-Control: public, max-age=2592000
+
+# Hidden campaign landing pages (/c/<slug>) must never be indexed (backup to the page meta tag).
+/c/*
+  X-Robots-Tag: noindex, nofollow

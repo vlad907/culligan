@@ -60,11 +60,13 @@
     "blc":         "sched_c7ywa99yrt67pi3znymxf1uc",
     "salt":        "sched_ognsnzww0ar4ja1azb6ex3n4",
     "service":     "sched_ognsnzww0ar4ja1azb6ex3n4",
-    "general":     "sched_ognsnzww0ar4ja1azb6ex3n4"
+    "general":     "sched_ognsnzww0ar4ja1azb6ex3n4",
+    "maintenance": "sched_rss2sqah23rmloiayelqwiyh","well-inspection":"sched_my74j3d6taj5rpb2gsjkzv3l"
   };
   var LABEL = {
     "water-test":"free water test","residential":"home water test","commercial":"commercial consultation",
-    "blc":"bottle-free cooler","salt":"salt delivery","service":"service appointment","general":"appointment"
+    "blc":"bottle-free cooler","salt":"salt delivery","service":"service appointment","general":"appointment",
+    "maintenance":"maintenance visit","well-inspection":"well inspection"
   };
   var key = (new URLSearchParams(location.search).get("s") || "general").toLowerCase();
   if(!SCHED[key]) key = "general";

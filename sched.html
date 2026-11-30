@@ -20,15 +20,19 @@
     "water-test":"sched_agibji7nbgsvecb4uvp6bcbu","residential":"sched_agibji7nbgsvecb4uvp6bcbu",
     "commercial":"sched_c7ywa99yrt67pi3znymxf1uc","blc":"sched_c7ywa99yrt67pi3znymxf1uc",
     "salt":"sched_ognsnzww0ar4ja1azb6ex3n4","service":"sched_ognsnzww0ar4ja1azb6ex3n4",
-    "general":"sched_ognsnzww0ar4ja1azb6ex3n4"
+    "general":"sched_ognsnzww0ar4ja1azb6ex3n4",
+    "maintenance":"sched_rss2sqah23rmloiayelqwiyh","well-inspection":"sched_my74j3d6taj5rpb2gsjkzv3l"
   };
-  var key = (new URLSearchParams(location.search).get("s") || "general").toLowerCase();
+  var qp = new URLSearchParams(location.search);
+  var rawId = qp.get("id");                               // campaign pages pass a scheduler id directly
+  var key = (qp.get("s") || "general").toLowerCase();     // homepage buttons pass a friendly key
   if(!SCHED[key]) key = "general";
+  var schedId = (rawId && /^sched_[a-z0-9]+$/i.test(rawId)) ? rawId : SCHED[key];
   var s = document.createElement("script");
   s.id = "se-widget-embed"; s.defer = true;
   s.src = "https://embed.scheduler.servicetitan.com/scheduler-v1.js";
   s.setAttribute("data-api-key", "o4envaryt34mnduwqb8dcz7a");
-  s.setAttribute("data-schedulerid", SCHED[key]);
+  s.setAttribute("data-schedulerid", schedId);
   document.body.appendChild(s);
 
   // ServiceTitan's show() rejects internally with "Could not find iframe" on the early calls
