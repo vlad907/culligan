@@ -4,6 +4,16 @@
 export async function onRequest(context) {
   const { request, next, env } = context;
   const url = new URL(request.url);
+
+  // One canonical host: send www to the bare domain (path and query kept) so
+  // search engines never see two copies of the site.
+  if (url.hostname === "www.culliganofchico.com") {
+    url.hostname = "culliganofchico.com";
+    url.protocol = "https:";
+    url.port = "";
+    return Response.redirect(url.toString(), 301);
+  }
+
   const htmlLikely = url.pathname === "/" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
 
   const response = await next();
