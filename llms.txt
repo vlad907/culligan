@@ -2,7 +2,7 @@
 
 > Locally owned and operated water-treatment dealer serving Chico, California. We install and service water softeners, reverse-osmosis drinking water systems, whole-home filtration, bottle-free coolers, and commercial water treatment — and we offer a free in-home water test.
 
-Culligan of Chico helps homes and businesses in Chico and the surrounding North Valley solve hard water, chlorine taste, and contamination problems. The website is a single page; the links below point to its main sections and tools so an agent can answer questions and help a visitor book a free water test.
+Culligan of Chico helps homes and businesses in Chico and the surrounding North Valley solve hard water, chlorine taste, and contamination problems. The website has a homepage and a page for each main service; the links below point to them so an agent can answer questions and help a visitor book a free water test.
 
 ## Key facts
 
@@ -25,11 +25,12 @@ Culligan of Chico helps homes and businesses in Chico and the surrounding North 
 ## Products & services
 
 - [Products & services overview](https://culliganofchico.com/#products): Water softeners, drinking water, filtration, coolers, salt delivery, and commercial systems.
-- [Water softeners](https://culliganofchico.com/#products): High-efficiency softeners that remove hardness minerals.
-- [Reverse-osmosis drinking water](https://culliganofchico.com/#products): Filtered drinking water at the tap.
-- [Whole-home filtration](https://culliganofchico.com/#products): Reduces chlorine taste and odor throughout the house.
-- [Bottle-free water coolers](https://culliganofchico.com/#products): Hot and cold filtered water for homes and offices.
-- [Commercial & industrial water treatment](https://culliganofchico.com/#products): Solutions scaled for businesses.
+- [Water softeners](https://culliganofchico.com/water-softeners/): High-efficiency softeners that remove hardness minerals.
+- [Reverse-osmosis drinking water](https://culliganofchico.com/reverse-osmosis-drinking-water/): Filtered drinking water at the tap.
+- [Whole-home filtration](https://culliganofchico.com/whole-house-water-filtration/): Reduces chlorine taste and odor throughout the house.
+- [Well water treatment](https://culliganofchico.com/well-water-treatment/): Well inspections and treatment for iron, odor, sediment and hardness.
+- [Bottle-free water coolers](https://culliganofchico.com/bottleless-water-coolers/): Hot and cold filtered water for homes and offices.
+- [Commercial & industrial water treatment](https://culliganofchico.com/commercial-water-treatment/): Solutions scaled for businesses.
 
 ## Support & contact
 

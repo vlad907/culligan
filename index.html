@@ -203,6 +203,10 @@
   @media(max-width:900px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.prod-grid{grid-template-columns:1fr}}
 
+  .svc-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:30px;font-size:16px}
+  .svc-links b{color:var(--ink)}
+  .svc-links a{color:#1d57e0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
   /* ---------- How it works ---------- */
   .how{background:var(--bg)}
   .hiw-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(10,30,70,.07)}
@@ -567,6 +571,15 @@
         <div class="card-body"><span class="tag">Your business</span><h3>Commercial &amp; Industrial</h3><p>Specialized water treatment for restaurants, agriculture, and manufacturing — filtration, deionization, and testing, installed and serviced by your local team.</p><span class="go">Learn more <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
       </a>
     </div>
+    <nav class="svc-links" aria-label="Services">
+      <b>Read more about:</b>
+      <a href="water-softeners/">Water Softeners</a>
+      <a href="reverse-osmosis-drinking-water/">Reverse Osmosis Drinking Water</a>
+      <a href="whole-house-water-filtration/">Whole-House Water Filtration</a>
+      <a href="well-water-treatment/">Well Water Treatment</a>
+      <a href="bottleless-water-coolers/">Bottleless Water Coolers</a>
+      <a href="commercial-water-treatment/">Commercial Water Treatment</a>
+    </nav>
   </div>
 </section>
 
@@ -753,7 +766,7 @@
           <a href="https://www.youtube.com/@culliganofchico/featured" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3-.4-4.3a2.6 2.6 0 0 0-1.8-1.8C18.5 5.5 12 5.5 12 5.5s-6.5 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 9 2 12 2 12s0 3 .4 4.3a2.6 2.6 0 0 0 1.8 1.8c1.3.4 7.8.4 7.8.4s6.5 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15 22 12 22 12Zm-12 3V9l5 3-5 3Z"/></svg></a>
         </div>
       </div>
-      <div><h3>Solutions</h3><a href="#products">Water Softeners</a><a href="#products">Drinking Water</a><a href="#products">Whole-Home Systems</a><a href="#products">Bottleless Coolers</a><a href="#products">Commercial &amp; Industrial</a></div>
+      <div><h3>Solutions</h3><a href="water-softeners/">Water Softeners</a><a href="reverse-osmosis-drinking-water/">Drinking Water</a><a href="whole-house-water-filtration/">Whole-House Filtration</a><a href="well-water-treatment/">Well Water</a><a href="bottleless-water-coolers/">Bottleless Coolers</a><a href="commercial-water-treatment/">Commercial &amp; Industrial</a></div>
       <div><h3>Services</h3><a href="https://www.culligan.com/water-softening/water-softener-salt-delivery" target="_blank" rel="noopener">Order Salt</a><a href="#test" onclick="openBooking('water-test');return false">Free Water Test</a><a href="#test" onclick="openBooking('maintenance');return false">Book Maintenance</a><a href="#test" onclick="openBooking('well-inspection');return false">Well Inspection</a><a href="#quiz">Water Quiz</a><a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Pay My Bill</a><a href="#faq">FAQ</a></div>
       <div><h3>Company</h3><a href="#products">What We Do</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Pay My Bill</a><a href="https://culliganofchico.myservicetitan.com/login" target="_blank" rel="noopener">Member Login</a></div>
     </div>
@@ -1111,7 +1124,7 @@
 <script>
   (function(){
     var m=document.getElementById("bookModal"), f=document.getElementById("bookFrame");
-    window.openBooking=function(s){ f.src="/sched.html?s="+encodeURIComponent(s||"general"); m.hidden=false; document.documentElement.style.overflow="hidden"; };
+    window.openBooking=function(s){ f.src="sched.html?s="+encodeURIComponent(s||"general"); m.hidden=false; document.documentElement.style.overflow="hidden"; };
     function closeBooking(){ m.hidden=true; f.src="about:blank"; document.documentElement.style.overflow=""; }
     // The scheduler has its own × — our frame posts "sched-close" when it's dismissed, so we
     // hide the overlay too. Esc also closes, as a keyboard fallback. No second close button.

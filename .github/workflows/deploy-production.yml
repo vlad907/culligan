@@ -1,9 +1,8 @@
 name: Deploy — Production
 
-# Pushes to main go live on the production domain via Cloudflare Pages.
+# Publishes to the live domain, and only when someone runs it by hand. Pushes to main
+# update the GitHub Pages review copy only, so changes can be approved before going live.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

@@ -14,10 +14,11 @@ export async function onRequest(context) {
     return Response.redirect(url.toString(), 301);
   }
 
-  const htmlLikely = url.pathname === "/" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
+  // Only the homepage uses the shared SEO record. Service pages carry their own tags.
+  const isHome = url.pathname === "/" || url.pathname === "/index.html";
 
   const response = await next();
-  if (!htmlLikely) return response;
+  if (!isHome) return response;
   // Only the real page gets the homepage's SEO; a 404 (or redirect) must pass through untouched.
   if (response.status !== 200) return response;
   const ct = response.headers.get("content-type") || "";
