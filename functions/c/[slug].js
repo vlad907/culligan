@@ -40,11 +40,11 @@ function pageHtml(schedId) {
 <title>Book with Culligan of Chico</title>
 <link rel="icon" type="image/png" href="/img/favicon-drop.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{background:#0b1220;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#eaf1ff}
+  body{background:#0b1220;font-family:"Manrope",system-ui,sans-serif;color:#eaf1ff}
   .cnav{position:fixed;top:0;left:0;right:0;height:62px;z-index:6;display:flex;align-items:center;gap:18px;
     padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
     background:#080b11;border-bottom:1px solid rgba(255,255,255,.08)}
