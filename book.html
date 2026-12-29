@@ -74,6 +74,9 @@
   var key = (new URLSearchParams(location.search).get("s") || "general").toLowerCase();
   if(!SCHED[key]) key = "general";
   var schedId = SCHED[key];
+  // ServiceTitan only runs on approved sites, and the GitHub review copy is not one. There,
+  // show the same scheduler from the live site.
+  if(/\.github\.io$/.test(location.hostname)) location.replace("https://culliganofchico.com/sched?id=" + schedId);
   document.getElementById("title").textContent = "Booking your " + (LABEL[key] || "appointment");
 
   function embed(){

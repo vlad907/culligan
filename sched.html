@@ -28,6 +28,9 @@
   var key = (qp.get("s") || "general").toLowerCase();     // homepage buttons pass a friendly key
   if(!SCHED[key]) key = "general";
   var schedId = (rawId && /^sched_[a-z0-9]+$/i.test(rawId)) ? rawId : SCHED[key];
+  // ServiceTitan only runs on approved sites, and the GitHub review copy is not one. There,
+  // show the same scheduler from the live site.
+  if(/\.github\.io$/.test(location.hostname)) location.replace("https://culliganofchico.com/sched?id=" + schedId);
   var s = document.createElement("script");
   s.id = "se-widget-embed"; s.defer = true;
   s.src = "https://embed.scheduler.servicetitan.com/scheduler-v1.js";
