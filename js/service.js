@@ -1,6 +1,6 @@
 // Booking pop-up for the service pages. Same flow as the homepage: sched.html loads the
 // ServiceTitan scheduler that matches the button. Without JavaScript the link goes to
-// the homepage's free test section. Paths are relative so the GitHub review copy works too.
+// book.html, which opens the same scheduler as a full page. Paths are relative so the GitHub review copy works too.
 (function(){
   var base = new URL("../", document.currentScript.src);
   var modal, frame, opener;
